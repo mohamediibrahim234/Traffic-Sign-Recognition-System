@@ -28,6 +28,9 @@ from tsr.config import DEFAULT_MODEL_PATH, REPORTS_DIR  # noqa: E402
 from tsr.inference import Predictor  # noqa: E402
 from tsr.preprocess import InvalidImageError, decode_image, preprocess_array  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "app"))
+import theme  # noqa: E402
+
 API_URL = os.environ.get("TSR_API_URL", "").rstrip("/")
 SAMPLES_DIR = ROOT / "app" / "samples"
 FIG = REPORTS_DIR / "figures"
@@ -35,74 +38,14 @@ DIAGRAMS = ROOT / "docs" / "diagrams"
 REPO_URL = "https://github.com/nhahub/NHA-5-170"
 MODEL_LABEL = {"baseline_cnn": "Baseline CNN", "resnet18": "ResNet-18", "mobilenet_v2": "MobileNetV2"}
 CAT_COLOR = {  # colours taken from real sign families
-    "Speed limit": "#C1121F", "Prohibitory": "#C1121F", "Warning": "#D97706",
-    "Mandatory": "#1D4ED8", "Priority": "#CA8A04", "End of restriction": "#4B5563",
+    "Speed limit": "#F87171", "Prohibitory": "#FB7185", "Warning": "#FBBF24",
+    "Mandatory": "#60A5FA", "Priority": "#FACC15", "End of restriction": "#9CA3AF",
 }
 
 st.set_page_config(page_title="Traffic Sign Recognition", page_icon="🚦", layout="wide",
                    initial_sidebar_state="auto")
 
 # --------------------------------------------------------------------------- style
-st.markdown("""
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-html, body, p, label, input, textarea, h1, h2, h3, h4, h5, li, .stMarkdown { font-family: 'Inter', system-ui, sans-serif; }
-:root { --asphalt:#1B1F24; --asphalt2:#2B323B; --lane:#F5B700; --ink:#111827; --muted:#6B7280;
-        --line:#E5E7EB; --card:#FFFFFF; --blue:#1D4ED8; --red:#C1121F; --green:#15803D; }
-.block-container { padding-top: 1.4rem; padding-bottom: 3rem; max-width: 1220px; }
-#MainMenu, footer { visibility: hidden; }
-
-.hero { background: radial-gradient(1200px 300px at 85% -40%, #3a4350 0%, transparent 60%),
-        linear-gradient(135deg, var(--asphalt) 0%, var(--asphalt2) 100%);
-        border-radius: 20px; padding: 30px 34px 46px; color: #fff; position: relative; overflow: hidden;
-        display: flex; gap: 26px; align-items: center; }
-.hero:after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 6px;
-        background: repeating-linear-gradient(90deg, var(--lane) 0 44px, transparent 44px 80px); opacity: .95; }
-.hero h1 { font-size: 2.15rem; font-weight: 800; margin: 0; color: #fff; letter-spacing: -.02em; line-height: 1.15; }
-.hero p { color: #C9D1D9; margin: 8px 0 16px; font-size: 1rem; max-width: 720px; }
-.chip { display: inline-block; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
-        border-radius: 999px; padding: 5px 13px; margin: 0 8px 8px 0; font-size: .84rem; color: #F3F4F6; }
-.chip b { color: var(--lane); font-weight: 700; }
-
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px;
-        box-shadow: 0 1px 2px rgba(16,24,40,.05); }
-.eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.result-name { font-size: 1.75rem; font-weight: 800; color: var(--ink); line-height: 1.2; margin: 6px 0 10px; }
-.pill { display: inline-block; border-radius: 999px; padding: 3px 11px; font-size: .78rem; font-weight: 600;
-        margin-right: 6px; border: 1px solid transparent; }
-.meter { height: 12px; background: #EEF0F3; border-radius: 99px; overflow: hidden; margin: 6px 0 4px; }
-.meter > i { display: block; height: 100%; border-radius: 99px; }
-.conf-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; }
-.conf-val { font-size: 2.1rem; font-weight: 800; color: var(--ink); }
-.bar-row { display: grid; grid-template-columns: 26px 1fr 34% 58px; align-items: center; gap: 10px;
-        font-size: .9rem; padding: 7px 0; border-bottom: 1px dashed #EEF0F3; }
-.bar-row:last-child { border-bottom: 0; }
-.bar-row .rk { color: var(--muted); font-weight: 600; }
-.bar-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bar-row .pc { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.bar { height: 8px; background: #EEF0F3; border-radius: 99px; overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
-.muted { color: var(--muted); font-size: .86rem; }
-.kpi { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; height: 100%; }
-.kpi .v { font-size: 1.7rem; font-weight: 800; color: var(--ink); margin-top: 4px; }
-.kpi .s { color: var(--muted); font-size: .8rem; margin-top: 2px; }
-.kpi.accent { border-top: 4px solid var(--lane); }
-.step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; height: 100%; }
-.step .n { width: 30px; height: 30px; border-radius: 50%; background: var(--asphalt); color: var(--lane);
-        display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 8px; }
-.step h4 { margin: 0 0 4px; font-size: 1rem; }
-.empty { border: 2px dashed var(--line); border-radius: 16px; padding: 46px 20px; text-align: center; color: var(--muted); }
-.side-brand { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
-.side-brand b { font-size: 1.05rem; }
-.status { display: inline-flex; align-items: center; gap: 7px; font-size: .85rem; font-weight: 600; }
-.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.tile-name { font-size: .82rem; font-weight: 600; line-height: 1.25; min-height: 2.1em; margin-top: 4px; }
-.warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; border-radius: 12px; padding: 10px 14px;
-        font-size: .88rem; margin-top: 12px; }
-div[data-testid="stTabs"] button p { font-size: .98rem; font-weight: 600; }
-@media (max-width: 640px) { .hero { padding: 22px 20px 40px; } .hero h1 { font-size: 1.55rem; } .hero svg { display: none; } }
-</style>
-""", unsafe_allow_html=True)
 
 
 def md(block: str, target=None) -> None:
@@ -111,11 +54,8 @@ def md(block: str, target=None) -> None:
     (target or st).markdown(chr(10).join(lines), unsafe_allow_html=True)
 
 
-SIGN_SVG = """
-<svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
-  <circle cx="52" cy="52" r="48" fill="#fff"/><circle cx="52" cy="52" r="41" fill="none" stroke="#C1121F" stroke-width="12"/>
-  <text x="52" y="62" text-anchor="middle" font-family="Inter,Arial" font-weight="800" font-size="30" fill="#111">AI</text>
-</svg>"""
+md(theme.CSS)
+md(theme.BACKGROUND)
 
 
 # --------------------------------------------------------------------------- data / backend
@@ -158,11 +98,11 @@ IMG_SIZE = SEL.get("img_size", 48)
 def cat_pill(cid: int) -> str:
     cat = CLASS_CATEGORY.get(cid, "Other")
     c = CAT_COLOR.get(cat, "#4B5563")
-    return f'<span class="pill" style="background:{c}14;color:{c};border-color:{c}40">{html.escape(cat)}</span>'
+    return f'<span class="pill" style="background:{c}1F;color:{c};border-color:{c}55">{html.escape(cat)}</span>'
 
 
 def conf_color(p: float) -> str:
-    return "#15803D" if p >= 0.9 else ("#D97706" if p >= 0.6 else "#C1121F")
+    return "#22C55E" if p >= 0.9 else ("#F59E0B" if p >= 0.6 else "#EF4444")
 
 
 def kpi(label: str, value: str, sub: str = "", accent: bool = False) -> str:
@@ -188,11 +128,11 @@ with st.sidebar:
     st.markdown("#### Deployed model")
     md(
         f"""<div class="card" style="padding:14px 16px">
-        <div class="eyebrow">Architecture</div><div style="font-weight:700;margin-bottom:8px">
+        <div class="eyebrow">Architecture</div><div style="font-weight:800;margin-bottom:8px;color:#F3F4F6">
         {MODEL_LABEL.get(SEL.get('model'), SEL.get('model', '-'))}</div>
         <div class="muted">Input {IMG_SIZE}×{IMG_SIZE} px · {SEL.get('params', 0) / 1e6:.2f} M parameters</div>
-        <div class="muted">Test accuracy <b style="color:#111">{SEL.get('accuracy', 0):.2%}</b> ·
-        macro F1 <b style="color:#111">{SEL.get('macro_f1', 0):.3f}</b></div>
+        <div class="muted">Test accuracy <b style="color:#F3F4F6">{SEL.get('accuracy', 0):.2%}</b> ·
+        macro F1 <b style="color:#F3F4F6">{SEL.get('macro_f1', 0):.3f}</b></div>
         <div class="muted">CPU latency ≈ {SEL.get('latency_ms_mean', 0):.0f} ms / image</div></div>""")
     st.markdown("#### Team")
     st.markdown('<div class="muted">Abanoub · Team lead / backend<br>Moussa · Data analyst<br>'
@@ -202,7 +142,7 @@ with st.sidebar:
 
 # --------------------------------------------------------------------------- hero
 md(
-    f"""<div class="hero">{SIGN_SVG}<div>
+    f"""<div class="hero">{theme.HERO_SIGN}<div>
     <h1>Traffic Sign Recognition System</h1>
     <p>Deep-learning classifier for the 43 sign classes of the German Traffic Sign Recognition Benchmark,
     served through a REST API, with a recorded-video demonstration.</p>
@@ -266,7 +206,7 @@ with tab_rec:
                 rows = "".join(
                     f'<div class="bar-row"><span class="rk">{k + 1}</span><span class="nm">{html.escape(t["class_name"])}</span>'
                     f'<div class="bar"><i style="width:{max(t["confidence"] * 100, 0.8):.1f}%;'
-                    f'background:{"#1D4ED8" if k == 0 else "#93A3B8"}"></i></div>'
+                    f'background:{"#3B82F6" if k == 0 else "#64748B"}"></i></div>'
                     f'<span class="pc">{t["confidence"]:.1%}</span></div>' for k, t in enumerate(res["top_k"]))
                 warn = ('<div class="warn">⚠️ Low confidence — the image may not be a GTSRB sign, may be poorly '
                         'cropped, or may show a sign the model never saw.</div>') if p < 0.6 else ""
@@ -274,7 +214,7 @@ with tab_rec:
                 <div class="card" style="margin-top:12px">
                   <div class="eyebrow">Predicted sign</div>
                   <div class="result-name">{html.escape(res['class_name'])}</div>
-                  {cat_pill(cid)}<span class="pill" style="background:#F3F4F6;color:#374151">Class {cid:02d}</span>
+                  {cat_pill(cid)}<span class="pill" style="background:rgba(255,255,255,.08);color:#D1D5DB">Class {cid:02d}</span>
                   <div class="conf-row"><span class="eyebrow">Confidence</span><span class="conf-val">{p:.1%}</span></div>
                   <div class="meter"><i style="width:{p * 100:.1f}%;background:{conf_color(p)}"></i></div>
                   <div class="muted">Inference {res['latency_ms']:.1f} ms · {'FastAPI' if USE_API else 'in-app model'}</div>
@@ -338,7 +278,7 @@ with tab_vid:
         if stats["classes_seen"]:
             seen = sorted(stats["classes_seen"].items(), key=lambda kv: -kv[1])
             st.markdown(" ".join(
-                f'<span class="pill" style="background:#EEF2FF;color:#3730A3">{html.escape(k)} · {v}</span>' for k, v in seen),
+                f'<span class="pill" style="background:rgba(99,102,241,.18);color:#C7D2FE">{html.escape(k)} · {v}</span>' for k, v in seen),
                 unsafe_allow_html=True)
     elif VID:
         st.info(f"Reference run on the team laptop: {VID.get('frames')} frames at {VID.get('processing_fps')} FPS · "

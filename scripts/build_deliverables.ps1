@@ -8,6 +8,6 @@ $py = ".venv\Scripts\python.exe"
 & $py scripts\docs_builder\build_stage5_6.py
 & $py scripts\docs_builder\build_presentation.py
 & powershell -NoProfile -ExecutionPolicy Bypass -File scripts\docs_builder\export_pdf.ps1
-$s6 = "00_Deliverables\Stage_6_Final_Presentation_Testing_and_Reports"
+$s6 = "Project Documentation Guidelines\Final Presentation & Testing & Reports"
 Copy-Item reports\demo\demo_output.mp4 "$s6\06_Video_Demo_annotated.mp4" -Force
-"deliverables rebuilt in 00_Deliverables"
+"deliverables rebuilt in Project Documentation Guidelines"

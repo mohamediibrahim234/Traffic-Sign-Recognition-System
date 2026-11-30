@@ -42,6 +42,11 @@ An end-to-end, reproducible prototype that classifies traffic-sign images into t
 
 ## Quick start
 
+**Windows, one click:** double-click **`Run_App.bat`** — it starts the web app and opens it in Google Chrome
+(first start takes ~30–60 s while PyTorch loads). Keep its window open while using the app.
+
+Manual start:
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\activate
@@ -78,13 +83,12 @@ but is slow without a GPU. After changing `src/tsr`, regenerate the notebook wit
 ## Repository layout
 
 ```
-00_Deliverables/      >>> the DEPI submissions - one folder per stage (start here)
-  Stage_1_Project_Planning_and_Management/
-  Stage_2_Literature_Review/
-  Stage_3_Requirements_Gathering/
-  Stage_4_System_Analysis_and_Design/
-  Stage_5_Implementation/              (+ SOURCE_CODE.md: where the code is)
-  Stage_6_Final_Presentation_Testing_and_Reports/
+Project Documentation Guidelines/   >>> the DEPI submissions (start here)
+  Requirements Gathering/
+  System Analysis & Design/
+  Implementation (Source Code & Execution)/   (+ SOURCE_CODE.md: where the code is)
+  Final Presentation & Testing & Reports/
+  Already submitted (Stage 1-2)/
 
 src/tsr/              ML core: preprocess, data, models, train, evaluate, inference, video
 api/                  FastAPI REST service
@@ -94,8 +98,9 @@ models/               trained checkpoints (best_model.pt = deployed model)
 reports/              results: metrics, figures, logs, test results, demo videos
 tests/                pytest suite (TC-01 ... TC-20)
 scripts/              data download, EDA, demo video, diagrams, Colab helpers,
-                      docs_builder/ + build_deliverables.ps1 (regenerate Stage 3-6 docs)
+                      docs_builder/ + build_deliverables.ps1 (regenerate the documents)
 docs/                 DEPLOYMENT.md + architecture diagrams
+Run_App.bat           one-click local launch (opens the app in Chrome)
 Dockerfile, docker-compose.yml, render.yaml, requirements*.txt   deployment / environment
 ```
 
@@ -103,17 +108,16 @@ Local-only folders (not in Git): `.venv/` (Python environment), `data/` (GTSRB d
 
 ## Project documents
 
-See [00_Deliverables/README.md](00_Deliverables/README.md) for what each document contains.
+See [Project Documentation Guidelines/README.md](Project%20Documentation%20Guidelines/README.md) for what each document contains.
 
-| Stage | Files |
+| Item (DEPI table) | Files |
 |---|---|
-| 1. Project Planning & Management | [PDF](00_Deliverables/Stage_1_Project_Planning_and_Management/01_Project_Planning_and_Management.pdf) |
-| 2. Literature Review | [PDF](00_Deliverables/Stage_2_Literature_Review/02_Literature_Review.pdf) |
-| 3. Requirements Gathering | [PDF](00_Deliverables/Stage_3_Requirements_Gathering/03_Requirements_Gathering.pdf) · [DOCX](00_Deliverables/Stage_3_Requirements_Gathering/03_Requirements_Gathering.docx) |
-| 4. System Analysis & Design | [PDF](00_Deliverables/Stage_4_System_Analysis_and_Design/04_System_Analysis_and_Design.pdf) · [DOCX](00_Deliverables/Stage_4_System_Analysis_and_Design/04_System_Analysis_and_Design.docx) |
-| 5. Implementation | [PDF](00_Deliverables/Stage_5_Implementation/05_Implementation.pdf) · [DOCX](00_Deliverables/Stage_5_Implementation/05_Implementation.docx) · [source code map](00_Deliverables/Stage_5_Implementation/SOURCE_CODE.md) |
-| 6. Final Report & Testing | [PDF](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Report_and_Testing.pdf) · [DOCX](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Report_and_Testing.docx) |
-| 6. Final Presentation | [PDF](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Presentation.pdf) · [PPTX](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Presentation.pptx) · [demo video](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Video_Demo_annotated.mp4) |
+| Project Planning & Management | [PDF](Project%20Documentation%20Guidelines/Already%20submitted%20%28Stage%201-2%29/01_Project_Planning_and_Management.pdf) |
+| Literature Review | [PDF](Project%20Documentation%20Guidelines/Already%20submitted%20%28Stage%201-2%29/02_Literature_Review.pdf) |
+| Requirements Gathering | [PDF](Project%20Documentation%20Guidelines/Requirements%20Gathering/03_Requirements_Gathering.pdf) · [DOCX](Project%20Documentation%20Guidelines/Requirements%20Gathering/03_Requirements_Gathering.docx) |
+| System Analysis & Design | [PDF](Project%20Documentation%20Guidelines/System%20Analysis%20%26%20Design/04_System_Analysis_and_Design.pdf) · [DOCX](Project%20Documentation%20Guidelines/System%20Analysis%20%26%20Design/04_System_Analysis_and_Design.docx) |
+| Implementation (Source Code & Execution) | [PDF](Project%20Documentation%20Guidelines/Implementation%20%28Source%20Code%20%26%20Execution%29/05_Implementation.pdf) · [DOCX](Project%20Documentation%20Guidelines/Implementation%20%28Source%20Code%20%26%20Execution%29/05_Implementation.docx) · [source code map](Project%20Documentation%20Guidelines/Implementation%20%28Source%20Code%20%26%20Execution%29/SOURCE_CODE.md) |
+| Final Presentation & Testing & Reports | [PDF](Project%20Documentation%20Guidelines/Final%20Presentation%20%26%20Testing%20%26%20Reports/06_Final_Report_and_Testing.pdf) · [PPTX](Project%20Documentation%20Guidelines/Final%20Presentation%20%26%20Testing%20%26%20Reports/06_Final_Presentation.pptx) · [PDF](Project%20Documentation%20Guidelines/Final%20Presentation%20%26%20Testing%20%26%20Reports/06_Final_Presentation.pdf) · [demo video](Project%20Documentation%20Guidelines/Final%20Presentation%20%26%20Testing%20%26%20Reports/06_Video_Demo_annotated.mp4) |
 
 ## Limitations
 

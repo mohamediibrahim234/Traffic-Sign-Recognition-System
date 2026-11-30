@@ -12,7 +12,7 @@ from pptx.util import Inches, Pt
 
 ROOT = Path(__file__).resolve().parents[2]
 REP, FIG, DIA = ROOT / "reports", ROOT / "reports" / "figures", ROOT / "docs" / "diagrams"
-OUT = ROOT / "00_Deliverables" / "Stage_6_Final_Presentation_Testing_and_Reports" / "06_Final_Presentation.pptx"
+OUT = ROOT / "Project Documentation Guidelines" / "Final Presentation & Testing & Reports" / "06_Final_Presentation.pptx"
 NAVY, ORANGE, GREY, WHITE = RGBColor(0x1F, 0x38, 0x64), RGBColor(0xDD, 0x6B, 0x20), RGBColor(0x55, 0x5F, 0x6D), RGBColor(255, 255, 255)
 NAMES = {"baseline_cnn": "Baseline CNN", "resnet18": "ResNet-18", "mobilenet_v2": "MobileNetV2"}
 

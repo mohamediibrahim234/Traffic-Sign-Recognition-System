@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from docstyle import REPO, Doc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-DELIV = ROOT / "00_Deliverables"
+DELIV = ROOT / "Project Documentation Guidelines"
 FIG = ROOT / "reports" / "figures"
 DIA = ROOT / "docs" / "diagrams"
 DATE = "30 November 2026"
@@ -126,7 +126,7 @@ def stage3() -> None:
         "Non-functional requirements include performance, reliability and security targets.",
         "Constraints, assumptions and out-of-scope items are stated.",
     ])
-    d.save(DELIV / "Stage_3_Requirements_Gathering" / "03_Requirements_Gathering.docx")
+    d.save(DELIV / "Requirements Gathering" / "03_Requirements_Gathering.docx")
 
 
 # =========================================================================== STAGE 4
@@ -230,7 +230,7 @@ def stage4() -> None:
     ], [3.5, 9.0, 5.0], size=8.5)
 
     d.h("9. Repository Structure")
-    d.box("00_Deliverables/          Stage 1-6 submissions (one folder per stage)\n"
+    d.box("Project Documentation Guidelines/   DEPI submissions, one folder per item of the guidelines table\n"
           "src/tsr/                  ML core: config, classes, preprocess, data, models, train, evaluate, inference, video\n"
           "api/main.py               FastAPI service\n"
           "app/streamlit_app.py      Streamlit UI (+ app/samples: 43 test images)\n"
@@ -258,7 +258,7 @@ def stage4() -> None:
         "Design decisions state the alternatives and the reason for the choice.",
         "Diagrams: architecture, use cases, sequence, model.",
     ])
-    d.save(DELIV / "Stage_4_System_Analysis_and_Design" / "04_System_Analysis_and_Design.docx")
+    d.save(DELIV / "System Analysis & Design" / "04_System_Analysis_and_Design.docx")
 
 
 if __name__ == "__main__":

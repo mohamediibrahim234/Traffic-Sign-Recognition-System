@@ -1,5 +1,5 @@
-# Export every .docx / .pptx under 00_Deliverables to PDF using Microsoft Office (Windows only).
-$dir = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "00_Deliverables"
+# Export every .docx / .pptx under Project Documentation Guidelines to PDF using Microsoft Office (Windows only).
+$dir = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "Project Documentation Guidelines"
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
 foreach ($f in Get-ChildItem $dir -Recurse -Filter *.docx) {

@@ -1,0 +1,26 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data (download with scripts/download_data.py)
+data/raw/
+data/processed/
+
+# large intermediate checkpoints (best_model.pt is committed)
+models/resnet18.pt
+models/mobilenet_v2.pt
+
+# local outputs
+*.log
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+~$*
+
+# generated cloud-training job / downloaded outputs
+build/
+tsr_gpu_results*.zip

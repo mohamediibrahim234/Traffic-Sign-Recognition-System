@@ -1,0 +1,16 @@
+# Runtime requirements (API, UI, training). CPU-only PyTorch wheels keep the deployment image small.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+numpy==2.5.4
+opencv-python-headless==5.1.0.95
+pandas==3.1.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+python-multipart==0.0.34
+pydantic==2.14.4
+streamlit==1.67.0
+requests==2.34.2

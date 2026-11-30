@@ -9,6 +9,28 @@ An end-to-end, reproducible prototype that classifies traffic-sign images into t
 
 > ⚠️ Research prototype. It is **not** validated for real driving and must not be used for vehicle control.
 
+## 🖥️ Deployed app — screenshots
+
+The Streamlit web app (dark 3D animated road-scene theme) running the deployed Baseline CNN.
+
+**Recognize a sign** — upload a photo or pick a test-set sign; shows what the model sees (48×48, CLAHE), the prediction, confidence and top-5.
+
+![Recognize a sign](docs/screenshots/01_recognize.png)
+
+**Model performance** — KPIs, the three-model comparison, the selection rule, figures and the most frequent confusions.
+
+![Model performance](docs/screenshots/03_model_performance.png)
+
+<table>
+<tr>
+<td width="50%"><b>Video demo</b> — recognise signs in a recorded drive<br><img src="docs/screenshots/02_video_demo.png" alt="Video demo"></td>
+<td width="50%"><b>Sign catalogue</b> — all 43 classes with per-class F1<br><img src="docs/screenshots/04_sign_catalogue.png" alt="Sign catalogue"></td>
+</tr>
+<tr>
+<td colspan="2"><b>About the project</b><br><img src="docs/screenshots/05_about.png" alt="About the project"></td>
+</tr>
+</table>
+
 ## Results (official GTSRB test set, 12,630 images)
 
 | Model | Input | Params | Accuracy | Macro F1 | CPU latency (ms) | Size (MB) |

@@ -47,3 +47,15 @@ CLASS_NAMES = [
 ]
 
 assert len(CLASS_NAMES) == 43
+
+# Sign families (German road-sign regulation), used for grouping and colour coding in the UI.
+CATEGORIES = {
+    "Speed limit": [0, 1, 2, 3, 4, 5, 7, 8],
+    "Prohibitory": [9, 10, 15, 16, 17],
+    "Warning": [11, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31],
+    "Mandatory": [33, 34, 35, 36, 37, 38, 39, 40],
+    "Priority": [12, 13, 14],
+    "End of restriction": [6, 32, 41, 42],
+}
+CLASS_CATEGORY = {cid: cat for cat, ids in CATEGORIES.items() for cid in ids}
+assert len(CLASS_CATEGORY) == 43

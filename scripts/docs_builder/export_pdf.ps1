@@ -1,8 +1,8 @@
-# Export every .docx / .pptx in docs\stage_submissions to PDF using Microsoft Office (Windows only).
-$dir = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "docs\stage_submissions"
+# Export every .docx / .pptx under 00_Deliverables to PDF using Microsoft Office (Windows only).
+$dir = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) "00_Deliverables"
 $word = New-Object -ComObject Word.Application
 $word.Visible = $false
-foreach ($f in Get-ChildItem $dir -Filter *.docx) {
+foreach ($f in Get-ChildItem $dir -Recurse -Filter *.docx) {
     $doc = $word.Documents.Open($f.FullName, $false, $true)
     $doc.Fields.Update() | Out-Null
     $doc.SaveAs([ref]([IO.Path]::ChangeExtension($f.FullName, ".pdf")), [ref]17)
@@ -11,7 +11,7 @@ foreach ($f in Get-ChildItem $dir -Filter *.docx) {
 }
 $word.Quit()
 $ppt = New-Object -ComObject PowerPoint.Application
-foreach ($f in Get-ChildItem $dir -Filter *.pptx) {
+foreach ($f in Get-ChildItem $dir -Recurse -Filter *.pptx) {
     $pres = $ppt.Presentations.Open($f.FullName, $true, $false, $false)
     $pres.SaveAs([IO.Path]::ChangeExtension($f.FullName, ".pdf"), 32)
     $pres.Close()

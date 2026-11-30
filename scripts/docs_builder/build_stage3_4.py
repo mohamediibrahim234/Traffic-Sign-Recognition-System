@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from docstyle import REPO, Doc  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "docs" / "stage_submissions"
+DELIV = ROOT / "00_Deliverables"
 FIG = ROOT / "reports" / "figures"
 DIA = ROOT / "docs" / "diagrams"
 DATE = "30 November 2026"
@@ -126,7 +126,7 @@ def stage3() -> None:
         "Non-functional requirements include performance, reliability and security targets.",
         "Constraints, assumptions and out-of-scope items are stated.",
     ])
-    d.save(OUT / "03_Requirements_Gathering.docx")
+    d.save(DELIV / "Stage_3_Requirements_Gathering" / "03_Requirements_Gathering.docx")
 
 
 # =========================================================================== STAGE 4
@@ -230,14 +230,16 @@ def stage4() -> None:
     ], [3.5, 9.0, 5.0], size=8.5)
 
     d.h("9. Repository Structure")
-    d.box("api/main.py               FastAPI service\n"
+    d.box("00_Deliverables/          Stage 1-6 submissions (one folder per stage)\n"
+          "src/tsr/                  ML core: config, classes, preprocess, data, models, train, evaluate, inference, video\n"
+          "api/main.py               FastAPI service\n"
           "app/streamlit_app.py      Streamlit UI (+ app/samples: 43 test images)\n"
-          "src/tsr/                  config, classes, preprocess, data, models, train, evaluate, inference, video\n"
-          "scripts/                  download_data, eda, export_samples, make_demo_video, run_video_demo, make_diagrams\n"
-          "tests/                    pytest suite (TC-01 .. TC-19)\n"
+          "notebooks/                Google Colab GPU training notebook\n"
+          "scripts/                  data download, EDA, demo video, diagrams, Colab helpers, document builders\n"
+          "tests/                    pytest suite (TC-01 .. TC-20)\n"
           "models/best_model.pt      selected model checkpoint\n"
           "reports/                  metrics, figures, experiment log, demo video\n"
-          "docs/                     stage deliverables, diagrams, document builders\n"
+          "docs/                     deployment guide, architecture diagrams\n"
           f"Repository: {REPO}")
 
     d.h("10. Key Design Decisions")
@@ -256,7 +258,7 @@ def stage4() -> None:
         "Design decisions state the alternatives and the reason for the choice.",
         "Diagrams: architecture, use cases, sequence, model.",
     ])
-    d.save(OUT / "04_System_Analysis_and_Design.docx")
+    d.save(DELIV / "Stage_4_System_Analysis_and_Design" / "04_System_Analysis_and_Design.docx")
 
 
 if __name__ == "__main__":

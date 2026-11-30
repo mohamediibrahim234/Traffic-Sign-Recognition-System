@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REP = ROOT / "reports"
 FIG = REP / "figures"
 DIA = ROOT / "docs" / "diagrams"
-OUT = ROOT / "docs" / "stage_submissions"
+DELIV = ROOT / "00_Deliverables"
 DATE = "30 November 2026"
 NAMES = {"baseline_cnn": "Baseline CNN", "resnet18": "ResNet-18", "mobilenet_v2": "MobileNetV2"}
 
@@ -187,7 +187,7 @@ def stage5() -> None:
         "Results are reproducible from scripts with a fixed seed.",
         "Deviations from the plan are explained.",
     ])
-    d.save(OUT / "05_Implementation.docx")
+    d.save(DELIV / "Stage_5_Implementation" / "05_Implementation.docx")
 
 
 # =========================================================================== STAGE 6
@@ -314,7 +314,7 @@ def stage6() -> None:
         "Limitations and non-claims are stated explicitly.",
         "Slides, demo video and test results are included in the repository.",
     ])
-    d.save(OUT / "06_Final_Report_and_Testing.docx")
+    d.save(DELIV / "Stage_6_Final_Presentation_Testing_and_Reports" / "06_Final_Report_and_Testing.docx")
 
 
 if __name__ == "__main__":

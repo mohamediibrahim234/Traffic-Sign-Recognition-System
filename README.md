@@ -48,7 +48,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 uvicorn api.main:app --port 8000          # API -> http://localhost:8000/docs
-streamlit run app/streamlit_app.py        # UI  -> http://localhost:8501
+python -m streamlit run app/streamlit_app.py        # UI  -> http://localhost:8501
 ```
 
 Or with Docker: `docker compose up --build`. Cloud options are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
@@ -78,32 +78,42 @@ but is slow without a GPU. After changing `src/tsr`, regenerate the notebook wit
 ## Repository layout
 
 ```
-api/                 FastAPI service
-app/                 Streamlit UI (+ samples/: one GTSRB test image per class)
-src/tsr/             config, classes, preprocess, data, models, train, evaluate, inference, video
-notebooks/           self-contained Google Colab GPU training notebook
-scripts/             download, EDA, samples, demo video, video benchmark, diagrams, Colab build/import
-tests/               pytest suite (TC-01 … TC-20)
-models/              best_model.pt (deployed) + baseline_cnn.pt
-reports/             metrics JSON/CSV, figures, experiment log, demo videos, test results
-docs/
-  stage_submissions/ Stage 1–6 deliverables (PDF + DOCX/PPTX)
-  diagrams/          architecture, use-case, sequence, model diagrams
-  builder/           scripts that generate the Stage 3–6 documents from reports/
-  DEPLOYMENT.md
+00_Deliverables/      >>> the DEPI submissions - one folder per stage (start here)
+  Stage_1_Project_Planning_and_Management/
+  Stage_2_Literature_Review/
+  Stage_3_Requirements_Gathering/
+  Stage_4_System_Analysis_and_Design/
+  Stage_5_Implementation/              (+ SOURCE_CODE.md: where the code is)
+  Stage_6_Final_Presentation_Testing_and_Reports/
+
+src/tsr/              ML core: preprocess, data, models, train, evaluate, inference, video
+api/                  FastAPI REST service
+app/                  Streamlit web app (the deployed UI) + 43 sample images
+notebooks/            Google Colab GPU training notebook
+models/               trained checkpoints (best_model.pt = deployed model)
+reports/              results: metrics, figures, logs, test results, demo videos
+tests/                pytest suite (TC-01 ... TC-20)
+scripts/              data download, EDA, demo video, diagrams, Colab helpers,
+                      docs_builder/ + build_deliverables.ps1 (regenerate Stage 3-6 docs)
+docs/                 DEPLOYMENT.md + architecture diagrams
+Dockerfile, docker-compose.yml, render.yaml, requirements*.txt   deployment / environment
 ```
+
+Local-only folders (not in Git): `.venv/` (Python environment), `data/` (GTSRB download + cache), `build/` (Colab results zip).
 
 ## Project documents
 
+See [00_Deliverables/README.md](00_Deliverables/README.md) for what each document contains.
+
 | Stage | Files |
 |---|---|
-| 1. Project Planning & Management | [PDF](docs/stage_submissions/01_Project_Planning_and_Management.pdf) |
-| 2. Literature Review | [PDF](docs/stage_submissions/02_Literature_Review.pdf) |
-| 3. Requirements Gathering | [PDF](docs/stage_submissions/03_Requirements_Gathering.pdf) · [DOCX](docs/stage_submissions/03_Requirements_Gathering.docx) |
-| 4. System Analysis & Design | [PDF](docs/stage_submissions/04_System_Analysis_and_Design.pdf) · [DOCX](docs/stage_submissions/04_System_Analysis_and_Design.docx) |
-| 5. Implementation | [PDF](docs/stage_submissions/05_Implementation.pdf) · [DOCX](docs/stage_submissions/05_Implementation.docx) |
-| 6. Final Report & Testing | [PDF](docs/stage_submissions/06_Final_Report_and_Testing.pdf) · [DOCX](docs/stage_submissions/06_Final_Report_and_Testing.docx) |
-| 6. Final Presentation | [PDF](docs/stage_submissions/06_Final_Presentation.pdf) · [PPTX](docs/stage_submissions/06_Final_Presentation.pptx) |
+| 1. Project Planning & Management | [PDF](00_Deliverables/Stage_1_Project_Planning_and_Management/01_Project_Planning_and_Management.pdf) |
+| 2. Literature Review | [PDF](00_Deliverables/Stage_2_Literature_Review/02_Literature_Review.pdf) |
+| 3. Requirements Gathering | [PDF](00_Deliverables/Stage_3_Requirements_Gathering/03_Requirements_Gathering.pdf) · [DOCX](00_Deliverables/Stage_3_Requirements_Gathering/03_Requirements_Gathering.docx) |
+| 4. System Analysis & Design | [PDF](00_Deliverables/Stage_4_System_Analysis_and_Design/04_System_Analysis_and_Design.pdf) · [DOCX](00_Deliverables/Stage_4_System_Analysis_and_Design/04_System_Analysis_and_Design.docx) |
+| 5. Implementation | [PDF](00_Deliverables/Stage_5_Implementation/05_Implementation.pdf) · [DOCX](00_Deliverables/Stage_5_Implementation/05_Implementation.docx) · [source code map](00_Deliverables/Stage_5_Implementation/SOURCE_CODE.md) |
+| 6. Final Report & Testing | [PDF](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Report_and_Testing.pdf) · [DOCX](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Report_and_Testing.docx) |
+| 6. Final Presentation | [PDF](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Presentation.pdf) · [PPTX](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Final_Presentation.pptx) · [demo video](00_Deliverables/Stage_6_Final_Presentation_Testing_and_Reports/06_Video_Demo_annotated.mp4) |
 
 ## Limitations
 

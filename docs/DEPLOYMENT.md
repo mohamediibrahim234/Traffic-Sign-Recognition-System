@@ -15,7 +15,7 @@ uvicorn api.main:app --host 0.0.0.0 --port 8000
 
 # Terminal 2 - Web UI     ->  http://localhost:8501
 $env:TSR_API_URL = "http://localhost:8000"   # optional; without it the UI loads the model itself
-streamlit run app/streamlit_app.py
+python -m streamlit run app/streamlit_app.py
 ```
 
 ## 2. Docker

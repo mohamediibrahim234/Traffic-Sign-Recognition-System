@@ -7,6 +7,10 @@ An end-to-end, reproducible prototype that classifies traffic-sign images into t
 **German Traffic Sign Recognition Benchmark (GTSRB)**, served through a **FastAPI** REST service and a
 **Streamlit** web UI, with a recorded-video feasibility demo.
 
+### 🌐 Live demo: **[traffic-sign-recognition-depi.streamlit.app](https://traffic-sign-recognition-depi.streamlit.app/)**
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://traffic-sign-recognition-depi.streamlit.app/)
+
 > ⚠️ Research prototype. It is **not** validated for real driving and must not be used for vehicle control.
 
 ## 📌 Project infographic

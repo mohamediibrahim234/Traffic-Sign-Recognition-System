@@ -9,6 +9,10 @@ An end-to-end, reproducible prototype that classifies traffic-sign images into t
 
 > ⚠️ Research prototype. It is **not** validated for real driving and must not be used for vehicle control.
 
+## 📌 Project infographic
+
+![Project infographic](Project%20Documentation%20Guidelines/Final%20Presentation%20%26%20Testing%20%26%20Reports/07_Infographic.png)
+
 ## 🖥️ Deployed app — screenshots
 
 The Streamlit web app (dark 3D animated road-scene theme) running the deployed Baseline CNN.

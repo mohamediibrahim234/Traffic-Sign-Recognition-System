@@ -8,7 +8,7 @@ guidelines table. PDFs are the submission copies; `.docx` / `.pptx` are the edit
 | Requirements Gathering | 16 Oct 2026 | [Requirements Gathering](Requirements%20Gathering) | `03_Requirements_Gathering.pdf` / `.docx` |
 | System Analysis & Design | 6 Nov 2026 | [System Analysis & Design](System%20Analysis%20%26%20Design) | `04_System_Analysis_and_Design.pdf` / `.docx` |
 | Implementation (Source Code & Execution) | 30 Nov 2026 | [Implementation (Source Code & Execution)](Implementation%20%28Source%20Code%20%26%20Execution%29) | `05_Implementation.pdf` / `.docx` + `SOURCE_CODE.md` |
-| Final Presentation & Testing & Reports | 4 Dec 2026 | [Final Presentation & Testing & Reports](Final%20Presentation%20%26%20Testing%20%26%20Reports) | `06_Final_Presentation.pptx` / `.pdf`, `06_Final_Report_and_Testing.pdf` / `.docx`, `06_Video_Demo_annotated.mp4` |
+| Final Presentation & Testing & Reports | 4 Dec 2026 | [Final Presentation & Testing & Reports](Final%20Presentation%20%26%20Testing%20%26%20Reports) | `06_Final_Presentation.pptx` / `.pdf`, `06_Final_Report_and_Testing.pdf` / `.docx`, `06_Video_Demo_annotated.mp4`, `07_Infographic.png` / `.pdf` |
 
 The two items already submitted (Project Planning & Management, Literature Review) are kept in
 [Already submitted (Stage 1-2)](Already%20submitted%20%28Stage%201-2%29).

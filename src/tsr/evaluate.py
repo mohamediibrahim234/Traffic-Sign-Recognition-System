@@ -257,10 +257,10 @@ def main(argv=None) -> None:
     best = results[chosen]
     top_val = deployable["val_macro_f1_mean"].max()
     audit = {
-        "v2_validation_rule (used)": chosen,
-        "highest_mean_validation_macro_f1": deployable.sort_values("val_macro_f1_mean").iloc[-1]["model"],
-        "v1_rule_on_test_macro_f1 (no longer used)": select(deployable.assign(t=deployable["test_macro_f1_mean"]), "t"),
-        "highest_test_macro_f1 (original Colab notebook rule, no longer used)":
+        "v2 rule: mean validation macro F1 + latency (USED)": chosen,
+        "highest mean validation macro F1": deployable.sort_values("val_macro_f1_mean").iloc[-1]["model"],
+        "v1 rule: tolerance rule on test macro F1 (dropped)": select(deployable.assign(t=deployable["test_macro_f1_mean"]), "t"),
+        "original notebook rule: highest test macro F1 (dropped)":
             deployable.sort_values("test_macro_f1_mean").iloc[-1]["model"],
     }
     sel = {k: v for k, v in best.items() if not k.startswith("_")}
